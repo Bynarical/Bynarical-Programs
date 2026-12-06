@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bynarical 프로그램</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="Bynarical 프로그램 처음으로">
+        <img class="logo" src="assets/logo.png" alt="Bynarical" width="120" height="29">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-title">프로그램</span>
+      </a>
+      <span class="stamp" id="stamp"></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="title">Bynarical 프로그램</h1>
+      <p class="sub" id="subtitle">회사 GitHub에 있는 프로그램을 한곳에서 확인하고 내려받을 수 있음.</p>
+      <div class="stats" id="stats"></div>
+      <div class="controls">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="프로그램 이름, 장비, 기능으로 찾기 (예: LCR, ESP32, 코일)" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="filters">
+          <div class="frow"><span class="flabel">분류</span><div class="chips" id="cats" role="group" aria-label="분류"></div></div>
+          <div class="frow"><span class="flabel">실행 환경</span><div class="chips" id="plats" role="group" aria-label="실행 환경"></div></div>
+          <div class="frow"><span class="flabel">보기</span><div class="chips" id="views" role="group" aria-label="보기 방식"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="notice" id="notice" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <div>
+        <b>자물쇠 표시는 비공개 저장소임.</b>
+        Bynarical GitHub 조직에 속한 계정으로 로그인해야 내려받을 수 있음.
+        로그인하지 않고 누르면 GitHub에서 ‘404’가 표시됨.
+        <a href="https://github.com/login" target="_blank" rel="noopener">GitHub 로그인</a>
+      </div>
+    </div>
+
+    <div id="board"></div>
+
+    <div class="empty" id="empty" hidden>
+      <p>조건에 맞는 프로그램 없음.</p>
+      <button type="button" id="reset">조건 지우기</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p id="excluded"></p>
+      <p>목록은 <code>scripts/build-catalog.mjs</code>가 GitHub에서 읽어 생성. 프로그램 이름·설명은 <code>catalog.config.json</code>에서 수정.</p>
+    </div>
+  </footer>
+
+  <template id="tpl-error">
+    <div class="load-error">
+      <b>목록 파일(data/catalog.js)을 읽지 못함.</b>
+      <p><code>node scripts/build-catalog.mjs</code> 실행으로 목록 생성 후 새로 고침 필요.</p>
+    </div>
+  </template>
+
+  <script src="data/catalog.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+{
+  "org": "Bynarical",
+  "title": "Bynarical 프로그램",
+  "subtitle": "회사 GitHub에 있는 프로그램을 한곳에서 확인하고 내려받을 수 있음.",
+  "releaseNotes": "public",
+  "categories": [
+    { "id": "wpt", "label": "무선급전 관제", "desc": "무선급전 TX·RX 현장 관제와 모니터링" },
+    { "id": "instrument", "label": "계측 장비 제어", "desc": "LCR 미터·VNA·오실로스코프·전자로드 원격 제어와 측정" },
+    { "id": "esp32", "label": "ESP32 보드 도구", "desc": "ESP32-C3 보드 점검, 펌웨어 업로드, Wi-Fi 설정" },
+    { "id": "design", "label": "설계·계산", "desc": "PCB 자동 아트웍, 코일·보상 회로 계산, KiCad 도구" },
+    { "id": "work", "label": "업무", "desc": "사내 업무용 앱" },
+    { "id": "etc", "label": "연구·기타", "desc": "시험·모니터링용 보조 스크립트" },
+    { "id": "auto", "label": "미분류(새 repo)", "desc": "catalog.config.json에 아직 없는 새 저장소. 이름·설명 보강 필요" }
+  ],
+  "programs": [
+    {
+      "repo": "ESP32-Tools",
+      "name": "ESP32 Tools",
+      "category": "esp32",
+      "platforms": ["windows"],
+      "desc": "ESP32-C3 보드 점검부터 USB·BLE OTA·Wi-Fi OTA 펌웨어 업로드까지 한 프로그램에서 처리함. 제품 펌웨어에 블루투스 설정 채널(Wi-Fi·보드 이름)만 넣는 ‘설정만’ 모드 포함."
+    },
+    {
+      "repo": "ESP32-WiFi_Setup",
+      "name": "Board WiFi Setup",
+      "category": "esp32",
+      "platforms": ["windows"],
+      "desc": "ESP32-C3 보드에 Wi-Fi 이름·비밀번호와 보드 이름을 블루투스로 입력하는 단일 실행 파일. 주변 보드의 IP 주소와 접속 상태를 실시간으로 표시함."
+    },
+    {
+      "repo": "ESP32-Tools_Mobile",
+      "name": "ESP32 OTA 모바일",
+      "category": "esp32",
+      "platforms": ["android", "web"],
+      "web": "https://bynarical.github.io/ESP32-Tools_Mobile/",
+      "desc": "휴대폰에서 블루투스로 ESP32-C3에 펌웨어를 보내고 보드 이름·Wi-Fi를 변경하는 앱. 안드로이드 APK와 브라우저판 제공."
+    },
+    {
+      "repo": "wpt-console-app",
+      "name": "WPT Console (포터블)",
+      "category": "wpt",
+      "platforms": ["windows"],
+      "desc": "무선급전 TX·RX 현장 관제용 웹 콘솔과 현장 에이전트를 창 하나로 묶은 Windows 프로그램. Node.js·Python 설치 없이 압축만 풀면 실행됨."
+    },
+    {
+      "repo": "wpt-monitor",
+      "name": "WPT Monitor",
+      "category": "wpt",
+      "platforms": ["android", "server"],
+      "icon": "field_agent/wpt_field_agent/console_static/wpt-agent-icon.png",
+      "desc": "무선전력전송 송신부·수신부 통합 관제 콘솔(Next.js + PostgreSQL)과 현장 에이전트 소스. 릴리즈에는 안드로이드 현장 에이전트 앱이 있음."
+    },
+    {
+      "repo": "MR_RX_scanner",
+      "name": "RX BLE 스캐너",
+      "category": "wpt",
+      "platforms": ["python"],
+      "desc": "수신부(RX)가 BLE로 보내는 전압·전류 값을 PC에서 받아 확인하는 모니터 스크립트."
+    },
+    {
+      "repo": "MR_LCR",
+      "name": "MR LCR",
+      "category": "instrument",
+      "platforms": ["windows", "python"],
+      "desc": "OWON LCR2300 LCR 미터를 LAN으로 원격 제어·측정함. 리스트 스윕, 무선급전 자동 측정(공진기·코일·결합 계수·링크 효율) 지원. GUI·명령줄·Python 라이브러리로 사용 가능."
+    },
+    {
+      "repo": "MR_VNA",
+      "name": "MR VNA",
+      "category": "instrument",
+      "platforms": ["windows", "python"],
+      "desc": "Rigol RSA3015N의 VNA 모드로 WPT 코일·LCC 탱크의 1-port S11을 측정·분석함. 한/영 데스크톱 앱과 원본 Python 스크립트 포함."
+    },
+    {
+      "repo": "MagneticResonance_KicadScopeMapper",
+      "name": "KiCad Scope Mapper",
+      "category": "instrument",
+      "platforms": ["windows", "python"],
+      "desc": "KiCad PCB에서 핀을 골라 오실로스코프 파형을 조건별로 캡처·저장하는 디버깅 도구. LLM이 로컬 API로 화면 조작 가능. 저장소에 Windows 실행 파일 포함."
+    },
+    {
+      "repo": "MR_oscillo",
+      "name": "MR Oscillo",
+      "category": "instrument",
+      "platforms": ["python"],
+      "desc": "Rigol 오실로스코프를 LAN(SCPI)으로 원격 조작해 여러 채널 파형을 CSV로 캡처하는 스크립트. 자동 스케일·프로브 비율·실험 태그 지원."
+    },
+    {
+      "repo": "MR_DCLoad",
+      "name": "MR DC Load",
+      "category": "instrument",
+      "platforms": ["python"],
+      "desc": "전자로드로 CC·CR 스윕과 안정도 시험을 수행하는 Python 스크립트 모음."
+    },
+    {
+      "repo": "AutoArtwork",
+      "name": "AutoArtwork",
+      "category": "design",
+      "platforms": ["windows"],
+      "desc": "KiCad 회로도에서 배치·배선·DRC까지 마친 PCB를 회사 아트웍 방식대로 자동 생성함. KiCad 10 필요, NVIDIA GPU는 선택."
+    },
+    {
+      "repo": "MR-WPT_Calculator",
+      "name": "MR-WPT Calculator",
+      "category": "design",
+      "platforms": ["windows", "android", "web"],
+      "web": "https://bynarical.github.io/MR-WPT_Calculator-Web/",
+      "alsoRepos": ["MR-WPT_Calculator-Web"],
+      "desc": "무선전력전송 보상 회로 10종(SS·SP·LCC-LCC 등)의 공진 주파수·임피던스·효율 계산기. Windows 포터블, 안드로이드, 웹(PWA)으로 사용 가능."
+    },
+    {
+      "repo": "MR-WPT_Coil_Calculator",
+      "name": "CoilCalc 코일 계산기",
+      "category": "design",
+      "platforms": ["python", "web"],
+      "web": "https://bynarical.github.io/MR-WPT_Coil_Calculator-Web/",
+      "alsoRepos": ["MR-WPT_Coil_Calculator-Web"],
+      "desc": "코일 형상(평면 스파이럴·솔레노이드·DD/DDQ 패드 등)을 입력하면 L·M·k·R_ac·Q·SRF·링크 효율을 계산함. Python 데스크톱판과 브라우저판 제공."
+    },
+    {
+      "repo": "pcb-assembly-drawing",
+      "name": "납땜조립도 플러그인",
+      "category": "design",
+      "platforms": ["kicad", "python"],
+      "desc": "KiCad PCB로 납땜 조립도를 만드는 플러그인 v1.0. 배치 파일에 .kicad_pcb를 끌어다 놓아도 생성됨. 설치·사용법 PPT 포함."
+    },
+    {
+      "repo": "261001_HF_PCBcoil_footprint-maker_ver0.1",
+      "name": "PCB 코일 풋프린트 생성기",
+      "abbr": "FP",
+      "category": "design",
+      "platforms": ["kicad", "python"],
+      "desc": "코일 사이즈별 HF PCB 코일의 KiCad 풋프린트를 만드는 Python 스크립트(ver 0.1)."
+    },
+    {
+      "repo": "HF_PCBcoil_CAD-maker",
+      "name": "PCB 코일 보드 생성기",
+      "category": "design",
+      "platforms": ["kicad", "python"],
+      "desc": "250×250 기준 HF PCB 코일 보드를 원하는 사이즈로 바꾼 KiCad PCB를 만드는 Python 스크립트(ver 0.1)."
+    },
+    {
+      "repo": "gen_spiralCoil",
+      "name": "스파이럴 코일 풋프린트 생성기",
+      "abbr": "SP",
+      "category": "design",
+      "platforms": ["kicad", "python"],
+      "desc": "스파이럴 코일 형상의 KiCad 풋프린트를 만드는 Python 스크립트."
+    },
+    {
+      "repo": "Bynarical-Worktime",
+      "name": "Bynarical Worktime 근태 관리",
+      "category": "work",
+      "platforms": ["web"],
+      "web": "https://bynarical.github.io/Bynarical-Worktime/",
+      "desc": "코어타임 근무제·위치 기반 출퇴근·연차(반반차) 관리 앱. 웹에서 바로 사용하며 iOS·Android 빌드도 지원함."
+    },
+    {
+      "repo": "Python_test",
+      "name": "측정 보조 스크립트",
+      "category": "etc",
+      "platforms": ["python"],
+      "desc": "CR·배터리 주파수 스윕, BLE 모니터, CSV→XLSX 변환 등 시험·모니터링용 Python 스크립트 모음."
+    }
+  ],
+  "exclude": {
+    "Bynarical-Programs": "이 페이지 소스",
+    "Homepage": "회사 홈페이지 소스",
+    "automatic-coil-winder": "장비(기구·전장) 설계"
+  }
+}
