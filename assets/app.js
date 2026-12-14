@@ -135,15 +135,17 @@
   // ---------- derived data ----------
   const programs = C.programs.map((p) => {
     const latest = p.releases[0] || null;
-    const plats = new Set(p.platforms || []);
+    // A web address the build found answering with an error is treated as no web address at all.
+    const web = p.web && !(p.webCheck && p.webCheck.ok === false) ? p.web : null;
+    const plats = new Set((p.platforms || []).filter((k) => k !== 'web' || web));
     if (latest) for (const a of latest.assets) { const d = describe(a.name); if (d.plat) plats.add(d.plat); }
-    if (p.web) plats.add('web');
+    if (web) plats.add('web');
     const platList = PLAT_ORDER.filter((k) => plats.has(k));
     const hay = [
-      p.name, p.repo, p.desc, catLabel(p.category), ...platList.map((k) => PLATFORMS[k]),
+      p.name, p.repo, p.desc, catLabel(p.category), ...platList.map((k) => PLATFORMS[k]), web ? `웹 브라우저 ${p.webNote || ''}` : '',
       ...(p.alsoRepos || []), latest ? latest.tag : '', ...(latest ? latest.assets.map((a) => a.name) : []),
     ].join(' ').toLowerCase();
-    return { ...p, latest, platList, hay };
+    return { ...p, web, latest, platList, hay };
   });
   const withRel = programs.filter((p) => p.latest)
     .sort((a, b) => new Date(b.latest.publishedAt) - new Date(a.latest.publishedAt));
@@ -293,16 +295,37 @@
       footLinks(p, h('span', { class: 'dlc repo' }, p.repo)));
   }
 
+  // "웹에서 바로 실행" tile: the whole tile opens the web page in a new tab.
+  function launchTile(p) {
+    const host = p.web.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const notes = [p.webNote, p.webCheck && p.webCheck.pwa ? '앱처럼 설치 가능' : null].filter(Boolean);
+    return h('a', { class: 'launch-tile', href: p.web, target: '_blank', rel: 'noopener', style: catVar(p.category), title: `${host} · 새 탭에서 열기` },
+      iconTile(p),
+      h('span', { class: 'lt-txt' },
+        h('span', { class: 'lt-name' }, p.name),
+        p.desc ? h('span', { class: 'lt-desc' }, p.desc) : null,
+        h('span', { class: 'lt-meta' },
+          h('span', { class: 'lt-cat' }, catLabel(p.category)),
+          notes.map((n) => h('span', { class: 'lt-note' }, n)))),
+      icon('out'));
+  }
+
   // ---------- page ----------
   document.title = C.title || document.title;
   if (C.title) $('#title').textContent = C.title;
   if (C.subtitle) $('#subtitle').textContent = C.subtitle;
   $('#stamp').textContent = `목록 갱신 ${fmtDate(C.generatedAt)} ${new Date(C.generatedAt).toTimeString().slice(0, 5)}`;
   const privCount = programs.filter((p) => p.private).length;
+  const catOrder = [...cats.keys()];
+  const webApps = programs.filter((p) => p.web)
+    .sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || a.name.localeCompare(b.name, 'ko'));
   $('#stats').append(
     h('span', {}, '프로그램 ', h('b', {}, programs.length), '개'),
     h('span', {}, '바로 받기 ', h('b', {}, withRel.length), '개'),
+    webApps.length ? h('span', {}, '웹에서 실행 ', h('b', {}, webApps.length), '개') : null,
     privCount ? h('span', {}, '비공개 ', h('b', {}, privCount), '개') : null);
+  const launches = webApps.map((p) => ({ p, el: launchTile(p) }));
+  $('#launch-grid').append(...launches.map((x) => x.el));
   $('#notice').hidden = privCount === 0;
 
   const ex = C.excluded || {};
@@ -430,6 +453,14 @@
       }
     }
     $('#empty').hidden = visible.size > 0;
+    // The web list follows the same search and filters as the cards below.
+    let launchShown = 0;
+    for (const { p, el } of launches) {
+      el.hidden = !visible.has(p.repo);
+      if (!el.hidden) launchShown++;
+    }
+    $('#launch').hidden = launchShown === 0;
+    $('#launch h2 .n').textContent = launchShown === launches.length ? String(launchShown) : `${launchShown} / ${launches.length}`;
     renderChips();
     const sp = new URLSearchParams();
     if (state.q.trim()) sp.set('q', state.q.trim());
