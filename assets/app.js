@@ -213,8 +213,9 @@
 
   function footLinks(p, extra) {
     const repoUrl = (name) => `https://github.com/${C.org}/${name}`;
+    // url is null for public repositories: the page links to no public code (see build-catalog.mjs).
     return h('div', { class: 'card-foot' },
-      h('a', { href: p.url, target: '_blank', rel: 'noopener' }, icon('github'), 'GitHub 저장소'),
+      p.url ? h('a', { href: p.url, target: '_blank', rel: 'noopener' }, icon('github'), 'GitHub 저장소') : null,
       (p.alsoRepos || []).map((r) => h('a', { href: repoUrl(r), target: '_blank', rel: 'noopener', title: r }, icon('github'), /web/i.test(r) ? '웹판 저장소' : r)),
       extra);
   }
@@ -238,7 +239,7 @@
       h('ul', { class: 'older' }, older.map((r) => {
         const files = r.assets.filter((a) => !describe(a.name).skip);
         return h('li', {},
-          h('a', { class: 'otag', href: r.url, target: '_blank', rel: 'noopener' }, r.tag),
+          r.url ? h('a', { class: 'otag', href: r.url, target: '_blank', rel: 'noopener' }, r.tag) : h('span', { class: 'otag' }, r.tag),
           h('span', { class: 'odate' }, fmtDate(r.publishedAt)),
           r.prerelease ? h('span', { class: 'odate' }, '미리보기') : null,
           files.length ? h('span', { class: 'ofiles' }, files.map((a) =>
@@ -266,12 +267,12 @@
       tags(p),
       h('div', { class: 'dls' },
         items.map((it, i) => (it.kind === 'split' ? splitBox(it, i === 0) : dlLink(it, i === 0))),
-        items.length === 0 ? h('a', { class: 'dl primary', href: r.url, target: '_blank', rel: 'noopener' },
+        items.length === 0 && r.url ? h('a', { class: 'dl primary', href: r.url, target: '_blank', rel: 'noopener' },
           h('span', { class: 'pi' }, icon('tag')), h('span', { class: 'txt' }, h('span', { class: 'lab' }, '릴리즈 페이지에서 받기')), icon('out')) : null,
         p.web ? webLink(p, false) : null),
       h('div', { class: 'more' }, notesBlock(r), olderBlock(p)),
       footLinks(p, [
-        h('a', { href: r.url, target: '_blank', rel: 'noopener' }, icon('tag'), '릴리즈 페이지'),
+        r.url ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, icon('tag'), '릴리즈 페이지') : null,
         downloads ? h('span', { class: 'dlc', title: '이 버전 파일들의 GitHub 내려받기 횟수' }, `내려받기 ${downloads.toLocaleString('ko-KR')}회`) : null,
       ]));
   }
