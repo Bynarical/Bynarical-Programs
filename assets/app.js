@@ -316,9 +316,12 @@
   if (C.subtitle) $('#subtitle').textContent = C.subtitle;
   $('#stamp').textContent = `목록 갱신 ${fmtDate(C.generatedAt)} ${new Date(C.generatedAt).toTimeString().slice(0, 5)}`;
   const privCount = programs.filter((p) => p.private).length;
+  // Order: catalog.config.json "webOrder" first, any other web app after it (by category, then name).
   const catOrder = [...cats.keys()];
+  const webRank = (p) => { const i = (C.webOrder || []).indexOf(p.repo); return i < 0 ? Infinity : i; };
   const webApps = programs.filter((p) => p.web)
-    .sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || a.name.localeCompare(b.name, 'ko'));
+    .sort((a, b) => (webRank(a) - webRank(b) || 0)
+      || catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || a.name.localeCompare(b.name, 'ko'));
   $('#stats').append(
     h('span', {}, '프로그램 ', h('b', {}, programs.length), '개'),
     h('span', {}, '바로 받기 ', h('b', {}, withRel.length), '개'),
