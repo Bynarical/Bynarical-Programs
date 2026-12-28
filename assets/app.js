@@ -99,6 +99,7 @@
     if (n.endsWith('.msi')) return { plat: 'windows', label: 'Windows 설치 파일', hint: 'MSI', rank: 2, icon: 'windows' };
     if (/\.(appx|msix)(bundle)?$/.test(n)) return { plat: 'windows', label: 'Windows 앱 패키지', hint: 'MSIX', rank: 4, icon: 'windows' };
     if (/\.(zip|7z)$/.test(n)) {
+      if (/setup/.test(n)) return { plat: 'windows', label: 'Windows 설치 파일', hint: '압축 풀고 실행', rank: 2, icon: 'windows' };
       if (/(win|portable|x64)/.test(n)) return { plat: 'windows', label: 'Windows 포터블', hint: '압축 풀고 실행', rank: 1, icon: 'windows' };
       return { plat: null, label: '압축 파일', rank: 6, icon: 'zip' };
     }
